@@ -4,7 +4,7 @@ title: 首页
 hero:
   name: AI 工程学习笔记
   text: 从理解概念，到构建可靠应用
-  tagline: 关于 Agent、RAG 与大模型应用的学习总结。整理思路，记录实践，也保留每个方案的适用边界。
+  tagline: 关于 Agent、RAG、大模型应用与 AI 项目实战的学习总结。整理思路，记录实践，也保留每个方案的适用边界。
   actions:
     - theme: brand
       text: 开始阅读
@@ -25,4 +25,8 @@ features:
     details: 识别结构化输出、工具超时与循环执行问题，建立可验证的处理流程。
     link: /articles/03-llm-reliability
     linkText: 阅读工程实践
+  - title: 数字孪生与供应链实战
+    details: 一分钟项目实操视频，理解设备监测、模型训练、批次收货与领料投产。
+    link: /articles/05-digital-twin-supply-chain
+    linkText: 观看视频与文章
 ---
