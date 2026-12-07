@@ -23,7 +23,8 @@ export default defineConfig({
         { text: 'LLM 常见故障与处理', link: '/articles/03-llm-reliability' }
       ] },
       { text: '项目实战', items: [
-        { text: '数字孪生与供应链（含视频）', link: '/articles/05-digital-twin-supply-chain' }
+        { text: '数字孪生与供应链（含视频）', link: '/articles/05-digital-twin-supply-chain' },
+        { text: 'SQL Genius AI 问数平台', link: '/articles/06-sql-genius-chatbi' }
       ] },
       { text: '继续写作', items: [
         { text: '通用文章模板', link: '/templates/article-template' },
