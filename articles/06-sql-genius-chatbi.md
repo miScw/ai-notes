@@ -3,21 +3,21 @@
 SQL Genius 面向需要反复查询业务数据的团队。业务人员可以用自然语言提问和补充条件，管理员负责维护指标定义、查询资产和访问范围。一次查询从理解问题到返回结果，都可以追溯到使用的版本、权限和执行记录。
 
 
-## 40 秒实操演示
+## 约 1 分钟双端实操
 
-视频使用演示业务域，展示从「业务口径」进入「指标口径」、按访客标识配置去重统计，以及保存草稿后的列表反馈。含中文操作提示和背景音乐。
+视频先演示 Admin 配置和保存去重指标，再切换到 Query 客户端，展示提问、确认执行、查看结果、质量检查和执行耗时。Query 使用离线固定 SQL 草稿，实际查询运行在隔离演示数据库上。含中文操作提示和背景音乐。
 
 <script setup>
 import { withBase } from 'vitepress'
 </script>
 
 <div class="project-demo-video">
-  <video controls playsinline preload="metadata" style="display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#07121d" aria-label="SQL Genius 指标配置实操演示">
-    <source :src="withBase('/media/sql-genius-metric-demo.mp4')" type="video/mp4">
+  <video controls playsinline preload="metadata" style="display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#07121d" aria-label="SQL Genius 管理端与 Query 客户端实操">
+    <source :src="withBase('/media/sql-genius-admin-query-demo.mp4')" type="video/mp4">
   </video>
 </div>
 
-[打开或下载 MP4](https://miscw.github.io/ai-notes/media/sql-genius-metric-demo.mp4)
+[打开或下载 MP4](https://miscw.github.io/ai-notes/media/sql-genius-admin-query-demo.mp4)
 
 ## 两条问数路径
 
