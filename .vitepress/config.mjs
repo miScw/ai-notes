@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress'
 export default defineConfig({
   lang: 'zh-CN',
   title: 'AI 工程学习笔记',
-  description: '从 Obsidian 整理的 Agent、RAG 与大模型应用工程笔记。',
+  description: 'Agent、RAG、大模型应用与 AI 项目实战笔记。',
   base: '/ai-notes/',
   cleanUrls: false,
   sitemap: { hostname: 'https://miscw.github.io/ai-notes/' },
@@ -21,6 +21,9 @@ export default defineConfig({
       { text: 'RAG 与可靠性', items: [
         { text: '混合检索：从召回到评估', link: '/articles/02-rag-retrieval' },
         { text: 'LLM 常见故障与处理', link: '/articles/03-llm-reliability' }
+      ] },
+      { text: '项目实战', items: [
+        { text: '数字孪生与供应链（含视频）', link: '/articles/05-digital-twin-supply-chain' }
       ] },
       { text: '继续写作', items: [
         { text: '通用文章模板', link: '/templates/article-template' },
