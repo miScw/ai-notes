@@ -14,6 +14,7 @@
 | 04 | [Agent 的上下文与记忆管理](articles/04-agent-memory.md) | Agent 工程 | 短期状态、长期经验、流程与记忆路由 |
 | 05 | [数字孪生与供应链项目实战](articles/05-digital-twin-supply-chain.md) | 项目实战 | 实操视频、预测性维护、模拟终端与业务闭环 |
 | 06 | [SQL Genius：可治理的 AI 问数平台](articles/06-sql-genius-chatbi.md) | 项目实战 | 双路径问数、SQL 权限与执行证据 |
+| 07 | [PR Guard Agent（第一阶段）：多 Agent + Orca 单日构建 MVP](articles/07-pr-guard-agent-phase1.md) | 项目实战 | 多 Agent 协作、Orca 多 Worktree、3B 只读 MCP 与人工审批台 |
 
 ## 关于这些笔记
 
