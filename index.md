@@ -25,8 +25,8 @@ features:
     details: 识别结构化输出、工具超时与循环执行问题，建立可验证的处理流程。
     link: /articles/03-llm-reliability
     linkText: 阅读工程实践
-  - title: 数字孪生与供应链实战
-    details: 一分钟项目实操视频，理解设备监测、模型训练、批次收货与领料投产。
+  - title: 数字孪生与供应链 Demo
+    details: 一分钟本地演示视频，记录设备监测页面、模拟终端，以及批次收货与领料投产。
     link: /articles/05-digital-twin-supply-chain
     linkText: 观看视频与文章
   - title: Orca 多 Agent 协同编程探索

@@ -12,7 +12,7 @@
 | 02 | [RAG 混合检索：从召回到评估](articles/02-rag-retrieval.md) | RAG | BM25、向量检索、RRF、重排与指标 |
 | 03 | [LLM 应用的常见故障与处理](articles/03-llm-reliability.md) | 工程实践 | 结构化输出、超时、重试、降级与循环检测 |
 | 04 | [Agent 的上下文与记忆管理](articles/04-agent-memory.md) | Agent 工程 | 短期状态、长期经验、流程与记忆路由 |
-| 05 | [数字孪生与供应链项目实战](articles/05-digital-twin-supply-chain.md) | 项目实战 | 实操视频、预测性维护、模拟终端与业务闭环 |
+| 05 | [数字孪生与供应链 Demo](articles/05-digital-twin-supply-chain.md) | 项目实战 | 本地 Demo、实操视频、模拟终端与业务走通 |
 | 06 | [SQL Genius：可治理的 AI 问数平台](articles/06-sql-genius-chatbi.md) | 项目实战 | 双路径问数、SQL 权限与执行证据 |
 | 07 | [Orca 本地多 Agent 协同编程探索手记](articles/08-orca-multi-agent-dev.md) | 项目实战 | Worktree 隔离、异构 Agent 混编、QA 熔断与发布分支治理 |
 | 08 | [PR Guard Agent（第一阶段）：多 Agent + Orca 单日构建 MVP](articles/07-pr-guard-agent-phase1.md) | 项目实战 | 多 Agent 协作、Orca 多 Worktree、3B 只读 MCP 与人工审批台 |
