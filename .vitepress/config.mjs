@@ -9,8 +9,7 @@ export default defineConfig({
   sitemap: { hostname: 'https://miscw.github.io/ai-notes/' },
   themeConfig: {
     nav: [
-      { text: '文章目录', link: '/README' },
-      { text: '写作模板', link: '/templates/article-template' }
+      { text: '文章目录', link: '/README' }
     ],
     sidebar: [
       { text: '阅读指南', items: [{ text: '文章目录', link: '/README' }] },
@@ -32,10 +31,6 @@ export default defineConfig({
             { text: '第一阶段：多 Agent + Orca 构建 MVP', link: '/articles/07-pr-guard-agent-phase1' }
           ]
         }
-      ] },
-      { text: '继续写作', items: [
-        { text: '通用文章模板', link: '/templates/article-template' },
-        { text: '文章维护说明', link: '/CONTRIBUTING' }
       ] }
     ],
     search: { provider: 'local', options: { locales: { root: { translations: {

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="430" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="28" y="34" font-size="16" font-weight="700" fill="#0f172a">多 Agent + Orca 多 Worktree 并行开发路线（单日从 0 到 1）</text>
+  <text x="28" y="54" font-size="12" fill="#64748b">每个 Agent 独占独立 Git Worktree 与目标文件，先冻结契约再并行推进，合并零冲突</text>
+
+  <!-- Wave 0 -->
+  <rect x="28" y="78" width="160" height="254" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="42" y="102" font-size="12.5" font-weight="700" fill="#1d4ed8">Wave 0 · 契约冻结</text>
+  <text x="42" y="119" font-size="11" fill="#475569">09:03 – 10:37</text>
+
+  <rect x="42" y="134" width="132" height="58" rx="7" fill="#ffffff" stroke="#bfdbfe" />
+  <text x="52" y="154" font-size="11.5" font-weight="700" fill="#0f172a">规划 Agent</text>
+  <text x="52" y="170" font-size="10.5" fill="#475569">只读定稿架构</text>
+  <text x="52" y="184" font-size="10.5" fill="#475569">锁定 1A + 2A + 3B</text>
+
+  <rect x="42" y="206" width="132" height="58" rx="7" fill="#ffffff" stroke="#bfdbfe" />
+  <text x="52" y="226" font-size="11.5" font-weight="700" fill="#0f172a">基座契约冻结</text>
+  <text x="52" y="242" font-size="10.5" fill="#475569">schemas/* + base.py</text>
+  <text x="52" y="256" font-size="10.5" fill="#475569">_sandbox.py 沙箱</text>
+
+  <rect x="42" y="276" width="132" height="42" rx="7" fill="#fef3c7" stroke="#fcd34d" />
+  <text x="52" y="294" font-size="10.5" font-weight="600" fill="#92400e">Orca Checkpoint</text>
+  <text x="52" y="309" font-size="10" fill="#92400e">无损找回未提交基座</text>
+
+  <!-- Arrow 0 -> 1 -->
+  <line x1="188" y1="205" x2="216" y2="205" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)" />
+
+  <!-- Wave 1 -->
+  <rect x="220" y="78" width="234" height="254" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
+  <text x="234" y="102" font-size="12.5" font-weight="700" fill="#15803d">Wave 1 · 独立 Worktree 并行</text>
+  <text x="234" y="119" font-size="11" fill="#475569">10:00 – 11:33 · 零文件重叠</text>
+
+  <rect x="234" y="132" width="206" height="52" rx="7" fill="#ffffff" stroke="#bbf7d0" />
+  <text x="244" y="150" font-size="11.5" font-weight="700" fill="#0f172a">只读工具组（2 个 Worktree）</text>
+  <text x="244" y="167" font-size="10.5" fill="#475569">git_diff / repo_context / linter</text>
+
+  <rect x="234" y="194" width="206" height="62" rx="7" fill="#ffffff" stroke="#bbf7d0" />
+  <text x="244" y="212" font-size="11.5" font-weight="700" fill="#0f172a">专职审查组（3 个 Worktree）</text>
+  <text x="244" y="229" font-size="10.5" fill="#475569">SecurityAgent · ArchitectureAgent</text>
+  <text x="244" y="244" font-size="10.5" fill="#475569">PerformanceAgent（纯内存 Mock 测）</text>
+
+  <rect x="234" y="266" width="206" height="52" rx="7" fill="#ffffff" stroke="#bbf7d0" />
+  <text x="244" y="284" font-size="11.5" font-weight="700" fill="#0f172a">工作流支撑组（2 个 Worktree）</text>
+  <text x="244" y="301" font-size="10.5" fill="#475569">risk_gate 门禁 · checkpoint 原子存储</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="454" y1="205" x2="482" y2="205" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)" />
+
+  <!-- Wave 2 -->
+  <rect x="486" y="78" width="186" height="254" rx="10" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.4" />
+  <text x="500" y="102" font-size="12.5" font-weight="700" fill="#7e22ce">Wave 2 · 集成与 QA</text>
+  <text x="500" y="119" font-size="11" fill="#475569">11:33 – 14:09</text>
+
+  <rect x="500" y="134" width="158" height="84" rx="7" fill="#ffffff" stroke="#e9d5ff" />
+  <text x="510" y="154" font-size="11.5" font-weight="700" fill="#0f172a">集成 Agent</text>
+  <text x="510" y="170" font-size="10.5" fill="#475569">mcp_server + mcp_client</text>
+  <text x="510" y="185" font-size="10.5" fill="#475569">pipeline + config + cli</text>
+  <text x="510" y="200" font-size="10.5" fill="#475569">真实 stdio E2E 闭环</text>
+
+  <rect x="500" y="232" width="158" height="86" rx="7" fill="#ffffff" stroke="#e9d5ff" />
+  <text x="510" y="252" font-size="11.5" font-weight="700" fill="#0f172a">独立 QA Agent</text>
+  <text x="510" y="268" font-size="10.5" fill="#475569">发现并修复 3 处缺陷：</text>
+  <text x="510" y="283" font-size="10.5" fill="#475569">Schema透传 / 重试上限</text>
+  <text x="510" y="298" font-size="10.5" fill="#475569">CLI 审批路径提示</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="672" y1="205" x2="700" y2="205" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)" />
+
+  <!-- Wave 3: Web UI -->
+  <rect x="704" y="78" width="188" height="254" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4" />
+  <text x="718" y="102" font-size="12.5" font-weight="700" fill="#c2410c">前后端审计台</text>
+  <text x="718" y="119" font-size="11" fill="#475569">16:00 – 16:58</text>
+
+  <rect x="718" y="134" width="160" height="72" rx="7" fill="#ffffff" stroke="#fed7aa" />
+  <text x="728" y="154" font-size="11.5" font-weight="700" fill="#0f172a">后端 API Agent</text>
+  <text x="728" y="170" font-size="10.5" fill="#475569">标准库 HTTP 服务</text>
+  <text x="728" y="185" font-size="10.5" fill="#475569">审计查询 + Approve/Reject</text>
+
+  <rect x="718" y="220" width="160" height="72" rx="7" fill="#ffffff" stroke="#fed7aa" />
+  <text x="728" y="240" font-size="11.5" font-weight="700" fill="#0f172a">前端 UI Agent</text>
+  <text x="728" y="256" font-size="10.5" fill="#475569">原生静态看板（零构建）</text>
+  <text x="728" y="271" font-size="10.5" fill="#475569">证据展示 + 审批操作</text>
+
+  <text x="798" y="315" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">173 / 173 Tests ✓</text>
+
+  <!-- Bottom Bar -->
+  <rect x="28" y="352" width="864" height="54" rx="9" fill="#f8fafc" stroke="#e2e8f0" />
+  <text x="44" y="375" font-size="12" font-weight="700" fill="#0f172a">并行防冲突守则：</text>
+  <text x="150" y="375" font-size="11.5" fill="#475569">① src/schemas/* 与 src/agents/base.py 定稿即冻结，Worker 只读消费；② 每个 Worker 仅改 1 个实现文件 + 1 个单测文件；</text>
+  <text x="150" y="394" font-size="11.5" fill="#475569">③ 共享装配文件（pipeline.py / cli.py / mcp_server.py）留给 Wave 2 集成 Agent 统一接线，最后由独立 QA Agent 验收。</text>
+</svg>
