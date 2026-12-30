@@ -30,7 +30,8 @@ export default defineConfig({
           items: [
             { text: '第一阶段：多 Agent + Orca 构建 MVP', link: '/articles/07-pr-guard-agent-phase1' }
           ]
-        }
+        },
+        { text: 'Orca 本地多 Agent 协同编程探索', link: '/articles/08-orca-multi-agent-dev' }
       ] }
     ],
     search: { provider: 'local', options: { locales: { root: { translations: {
