@@ -29,4 +29,8 @@ features:
     details: 一分钟项目实操视频，理解设备监测、模型训练、批次收货与领料投产。
     link: /articles/05-digital-twin-supply-chain
     linkText: 观看视频与文章
+  - title: Orca 多 Agent 协同编程探索
+    details: 从 Worktree 隔离到 QA 熔断，记录本地多 Agent 开发的真实流程与踩坑。
+    link: /articles/08-orca-multi-agent-dev
+    linkText: 阅读协作实战
 ---

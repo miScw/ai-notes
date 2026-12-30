@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 736" width="1040" height="736" role="img" aria-label="DDD 商城购物车全栈架构与容器拓扑图">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; fill: #64748B; }
+      .sec-label { font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
+      .card-title { font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .body { font-size: 12px; fill: #334155; }
+      .small { font-size: 11px; fill: #475569; }
+      .badge { font-size: 11px; font-weight: 600; }
+    </style>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4F46E5"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1040" height="736" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" class="font title">DDD 商城购物车全栈架构：四层解耦、并发防线与 Docker 运行拓扑</text>
+  <text x="36" y="64" class="font subtitle">零 Spring/JPA 侵入领域层 · 乐观锁 + InnoDB 1213 死锁兜底 · 3 容器非 root 本地全栈（127.0.0.1 回环绑定）</text>
+  <line x1="36" y1="78" x2="1004" y2="78" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- ==================== COLUMN 1: FRONTEND & NGINX ==================== -->
+  <rect x="36" y="96" width="248" height="444" rx="14" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.8"/>
+  <rect x="48" y="108" width="114" height="22" rx="6" fill="#0D9488"/>
+  <text x="58" y="123" class="font badge" fill="#FFFFFF">容器 #1 · frontend</text>
+  <text x="170" y="123" class="mono small" fill="#0F766E">127.0.0.1:8088</text>
+
+  <!-- React App Box -->
+  <rect x="48" y="142" width="224" height="170" rx="10" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.4"/>
+  <text x="60" y="164" class="font card-title">React 18 + TS + Vite MVP</text>
+  <text x="60" y="183" class="font small" fill="#0F766E">frontend/ 仅 10 文件 · 493ms 构建</text>
+  <line x1="60" y1="193" x2="260" y2="193" stroke="#E2E8F0"/>
+  <text x="60" y="213" class="font body">• 6 款演示商品（含低库存/下架）</text>
+  <text x="60" y="234" class="font body">• 多用户切换与占位图兜底</text>
+  <text x="60" y="255" class="font body">• 10 端点全对接 · 409 自动刷新</text>
+  <text x="60" y="276" class="font body">• 320~1440px 六档响应式无溢出</text>
+  <text x="60" y="297" class="mono small" fill="#047857">tsc --noEmit: 0 errors</text>
+
+  <!-- Internal arrow React -> Nginx -->
+  <line x1="160" y1="312" x2="160" y2="338" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+  <text x="170" y="330" class="font small" fill="#0F766E">静态构建产物</text>
+
+  <!-- Nginx Proxy Box -->
+  <rect x="48" y="344" width="224" height="182" rx="10" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.4"/>
+  <text x="60" y="366" class="font card-title">Nginx Unprivileged 1.27</text>
+  <text x="60" y="385" class="font small" fill="#0F766E">node:22-alpine 多阶段非 root 托管</text>
+  <line x1="60" y1="395" x2="260" y2="395" stroke="#E2E8F0"/>
+  <text x="60" y="415" class="font body">• SPA 路由回退 + 同源反代 /api/*</text>
+  <text x="60" y="436" class="font body">• 透传 DELETE JSON 批量删 Body</text>
+  <text x="60" y="457" class="font body">• 仅放行 /actuator/health</text>
+  <text x="60" y="478" class="font body">• 显式封禁 /actuator/env 等敏感端</text>
+  <text x="60" y="505" class="mono small" fill="#475569">Up (healthy) · 0 restarts</text>
+
+  <!-- ==================== COLUMN 2: DDD BACKEND (4 LAYERS) ==================== -->
+  <rect x="330" y="96" width="430" height="444" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.8"/>
+  <rect x="342" y="108" width="118" height="22" rx="6" fill="#2563EB"/>
+  <text x="352" y="123" class="font badge" fill="#FFFFFF">容器 #2 · backend</text>
+  <text x="468" y="123" class="mono small" fill="#1E40AF">Java 11 · Spring Boot 2.7.18 · UID 10001</text>
+
+  <!-- Layer 1: Interfaces -->
+  <rect x="344" y="140" width="402" height="72" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.4"/>
+  <rect x="354" y="149" width="84" height="20" rx="5" fill="#DBEAFE"/>
+  <text x="364" y="163" class="font badge" fill="#1D4ED8">1. 接口层</text>
+  <text x="448" y="164" class="font card-title">REST Controller 与入口安全门禁</text>
+  <text x="354" y="185" class="font body">• 9 个 /api/v1/carts/{userId} + GET /api/v1/catalog/skus</text>
+  <text x="354" y="203" class="font body">• CartOwnershipGuard（X-User-Id 401/403）· 禁用浮点转整</text>
+
+  <!-- Layer 2: Application -->
+  <rect x="344" y="226" width="402" height="58" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.4"/>
+  <rect x="354" y="235" width="84" height="20" rx="5" fill="#DBEAFE"/>
+  <text x="364" y="249" class="font badge" fill="#1D4ED8">2. 应用层</text>
+  <text x="448" y="250" class="font card-title">用例编排、事务边界与全局异常映射</text>
+  <text x="354" y="271" class="font body">• 协调聚合根与端口 · 统一映射 400 / 401 / 403 / 409 错误契约</text>
+
+  <!-- Layer 3: Pure Domain (Highlighted) -->
+  <rect x="344" y="298" width="402" height="126" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="2"/>
+  <rect x="354" y="307" width="84" height="20" rx="5" fill="#4F46E5"/>
+  <text x="364" y="321" class="font badge" fill="#FFFFFF">3. 领域层</text>
+  <text x="448" y="322" class="mono card-title">com.mall.cart.domain</text>
+  <rect x="630" y="307" width="106" height="20" rx="10" fill="#4F46E5"/>
+  <text x="683" y="321" text-anchor="middle" class="font badge" fill="#FFFFFF">零框架依赖</text>
+
+  <text x="354" y="346" class="font body">• 聚合根 Cart + 全 final 不可变实体 CartItem（守住聚合不变量）</text>
+  <text x="354" y="366" class="font body">• 值对象：UserId（ASCII 小写 1~64 位）、Money、Quantity、SkuId</text>
+  <text x="354" y="386" class="font body">• 领域服务 CartDomainService + ProductSnapshot + 领域事件</text>
+  <text x="354" y="405" class="font small" fill="#334155">• 端口：CartRepository / ProductCatalogGateway / InventoryGateway</text>
+
+  <!-- Layer 4: Infrastructure -->
+  <rect x="344" y="442" width="402" height="84" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.4"/>
+  <rect x="354" y="451" width="96" height="20" rx="5" fill="#DBEAFE"/>
+  <text x="364" y="465" class="font badge" fill="#1D4ED8">4. 基础设施层</text>
+  <text x="458" y="466" class="font card-title">JPA 持久化、并发防护与 ACL 适配</text>
+  <text x="354" y="487" class="font body">• CartRepositoryImpl：@Version 乐观锁 + ddl-auto: validate</text>
+  <text x="354" y="506" class="font body">• 精确捕获 1213/40001 死锁 + 唯一键边界 · 内存商品/库存 ACL</text>
+
+  <!-- Layer arrows inside Column 2 -->
+  <line x1="545" y1="212" x2="545" y2="223" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <line x1="545" y1="284" x2="545" y2="295" stroke="#4F46E5" stroke-width="1.6" marker-end="url(#arr-indigo)"/>
+  <!-- DIP arrow: Infrastructure implements Domain ports (pointing UP) -->
+  <line x1="545" y1="442" x2="545" y2="428" stroke="#4F46E5" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#arr-indigo)"/>
+  <text x="556" y="437" class="font small" fill="#4338CA">依赖倒置实现端口</text>
+
+  <!-- ==================== COLUMN 3: MYSQL & FLYWAY ==================== -->
+  <rect x="806" y="96" width="198" height="444" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.8"/>
+  <rect x="818" y="108" width="108" height="22" rx="6" fill="#7C3AED"/>
+  <text x="828" y="123" class="font badge" fill="#FFFFFF">容器 #3 · mysql</text>
+  <text x="818" y="146" class="mono small" fill="#5B21B6">MySQL 8.0 · 127.0.0.1:3307</text>
+
+  <!-- Flyway Box -->
+  <rect x="818" y="160" width="174" height="86" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.4"/>
+  <text x="830" y="182" class="font card-title">Flyway 迁移管控</text>
+  <text x="830" y="203" class="mono small" fill="#5B21B6">V1__create_cart_</text>
+  <text x="830" y="218" class="mono small" fill="#5B21B6">tables.sql</text>
+  <text x="830" y="236" class="font small">启动期 schema 强校验</text>
+
+  <!-- Schema Box -->
+  <rect x="818" y="260" width="174" height="122" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.4"/>
+  <text x="830" y="282" class="font card-title">核心表与约束</text>
+  <text x="830" y="303" class="mono small" fill="#0F172A">carts</text>
+  <text x="830" y="320" class="font small">• uk_carts_user_id</text>
+  <text x="830" y="336" class="font small">• version (乐观锁)</text>
+  <text x="830" y="356" class="mono small" fill="#0F172A">cart_items</text>
+  <text x="830" y="372" class="font small">• VARCHAR(64) 归属关联</text>
+
+  <!-- Runtime Security Box -->
+  <rect x="818" y="396" width="174" height="130" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.4"/>
+  <text x="830" y="418" class="font card-title">容器安全与避让</text>
+  <text x="830" y="440" class="font small">• 避开宿主机 3306</text>
+  <text x="830" y="458" class="font small">• 映射回环 3307</text>
+  <text x="830" y="476" class="font small">• MYSQL_PWD 环境变量</text>
+  <text x="830" y="494" class="font small">• 业务账号 SELECT 1</text>
+  <text x="830" y="514" class="mono small" fill="#047857">Up (healthy)</text>
+
+  <!-- Cross-Column Arrows -->
+  <!-- Nginx -> Backend Interfaces -->
+  <path d="M 272 428 L 302 428 L 302 176 L 340 176" fill="none" stroke="#0D9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <rect x="278" y="284" width="48" height="34" rx="6" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.2"/>
+  <text x="302" y="299" text-anchor="middle" class="mono small" fill="#0F766E">/api/*</text>
+  <text x="302" y="313" text-anchor="middle" class="font small" fill="#0F766E">:8080</text>
+
+  <!-- Backend Infra -> MySQL -->
+  <path d="M 746 482 L 778 482 L 778 320 L 814 320" fill="none" stroke="#7C3AED" stroke-width="2" marker-end="url(#arr-violet)"/>
+  <rect x="752" y="388" width="52" height="34" rx="6" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.2"/>
+  <text x="778" y="403" text-anchor="middle" class="mono small" fill="#5B21B6">JDBC</text>
+  <text x="778" y="417" text-anchor="middle" class="font small" fill="#5B21B6">RR 事务</text>
+
+  <!-- ==================== BOTTOM BAR: 3 PRODUCTION DEFENSES ==================== -->
+  <rect x="36" y="560" width="968" height="156" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="52" y="582" class="font sec-label" fill="#334155">经 @QA 盲审加固的三道生产级防线（真实 MySQL 8.0.46 312 轮并发建车压测 · 2 次真实 1213 死锁 · 零 500）</text>
+
+  <!-- Defense 1 -->
+  <rect x="52" y="594" width="302" height="108" rx="10" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1.4"/>
+  <text x="64" y="616" class="font card-title" fill="#9F1239">防线 ① 并发建车与死锁兜底</text>
+  <text x="64" y="638" class="font body">• @Version 乐观锁防并发写覆盖</text>
+  <text x="64" y="658" class="font body">• 精确捕获 1213/40001 死锁异常</text>
+  <text x="64" y="678" class="font body">• 精确键名边界，杜绝 _archive 误译</text>
+
+  <!-- Defense 2 -->
+  <rect x="369" y="594" width="302" height="108" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.4"/>
+  <text x="381" y="616" class="font card-title" fill="#92400E">防线 ② 身份与字符集防碰撞</text>
+  <text x="381" y="638" class="font body">• X-User-Id 全端点归属校验 401/403</text>
+  <text x="381" y="658" class="font body">• UserId 严格 ASCII ^[a-z0-9._:@-]{1,64}$</text>
+  <text x="381" y="678" class="font body">• 根除 utf8mb4_0900_ai_ci e/é 碰撞</text>
+
+  <!-- Defense 3 -->
+  <rect x="686" y="594" width="302" height="108" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.4"/>
+  <text x="698" y="616" class="font card-title" fill="#065F46">防线 ③ 聚合不变量与多架构镜像</text>
+  <text x="698" y="638" class="font body">• CartItem 全 final 禁止绕过聚合根</text>
+  <text x="698" y="658" class="font body">• 切双架构 maven:3.9.9-temurin-11</text>
+  <text x="698" y="678" class="font body">• Apple Silicon aarch64 原生构建通过</text>
+</svg>

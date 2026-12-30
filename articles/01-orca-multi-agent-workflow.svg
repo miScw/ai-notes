@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 720" width="1040" height="720" role="img" aria-label="Orca 多 Agent 研发协同架构图">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; fill: #64748B; }
+      .sec-label { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; }
+      .card-title { font-size: 15px; font-weight: 700; fill: #0F172A; }
+      .card-sub { font-size: 12px; font-weight: 600; }
+      .body { font-size: 12px; fill: #334155; }
+      .small { font-size: 11px; fill: #475569; }
+      .badge-text { font-size: 11px; font-weight: 600; }
+    </style>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1040" height="720" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" class="font title">Orca 多 Agent 研发协同架构：角色分工、派发四要素与「2 轮 QA 熔断」</text>
+  <text x="36" y="64" class="font subtitle">契约前置 · 独立 Worktree 物理隔离 · 真实 MySQL 盲审 · 关键拍板交还人工（Needs You）</text>
+  <line x1="36" y1="78" x2="1004" y2="78" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- ==================== ZONE 1: GOVERNANCE & DISPATCH ==================== -->
+  <!-- Dispatch 4-Elements Card (Top Left) -->
+  <rect x="36" y="96" width="286" height="106" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="48" y="106" width="112" height="22" rx="6" fill="#F1F5F9"/>
+  <text x="58" y="121" class="font sec-label" fill="#334155">固定派发四要素规范</text>
+  <text x="48" y="146" class="font body">① 背景目标　　　　② 接口契约 / 涉及文件</text>
+  <text x="48" y="167" class="font body">③ 验收标准　　　　④ 下一步交接人</text>
+  <text x="48" y="189" class="font small" fill="#DC2626">铁律：严禁两个专员同时修改同一文件</text>
+
+  <!-- @TechLead Card (Top Center) -->
+  <rect x="358" y="96" width="324" height="106" rx="12" fill="#EEF2FF" stroke="#818CF8" stroke-width="2"/>
+  <rect x="372" y="108" width="94" height="22" rx="6" fill="#4F46E5"/>
+  <text x="383" y="123" class="font badge-text" fill="#FFFFFF">@TechLead</text>
+  <text x="476" y="124" class="font card-title">技术负责人（协调者）</text>
+  <text x="372" y="148" class="font body">• 严禁直接改业务代码：只读摸底 + 拆解派发</text>
+  <text x="372" y="168" class="font body">• 契约前置：先固化接口与边界，再派发实现</text>
+  <text x="372" y="188" class="font body">• 风险拦截：DDL / 选型 / 2 轮熔断一律上报</text>
+
+  <!-- Owner Card (Top Right) -->
+  <rect x="740" y="96" width="254" height="106" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="2"/>
+  <rect x="754" y="108" width="64" height="22" rx="6" fill="#E11D48"/>
+  <text x="765" y="123" class="font badge-text" fill="#FFFFFF">Owner</text>
+  <text x="828" y="124" class="font card-title">人类决策者</text>
+  <text x="754" y="148" class="font body">• 下达业务目标与工程治理要求</text>
+  <text x="754" y="168" class="font body">• Needs You 卡片拍板技术选型</text>
+  <text x="754" y="188" class="font body">• 纠偏路由、批准发布窗口</text>
+
+  <!-- Arrows Zone 1 -->
+  <line x1="358" y1="149" x2="326" y2="149" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+  <line x1="740" y1="136" x2="686" y2="136" stroke="#E11D48" stroke-width="1.8" marker-end="url(#arr-rose)"/>
+  <line x1="682" y1="164" x2="736" y2="164" stroke="#4F46E5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+  <rect x="687" y="114" width="48" height="18" rx="4" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1"/>
+  <text x="711" y="127" text-anchor="middle" class="font small" fill="#BE123C">需求/拍板</text>
+  <rect x="687" y="170" width="48" height="18" rx="4" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="711" y="183" text-anchor="middle" class="font small" fill="#4338CA">风控上报</text>
+
+  <!-- ==================== ZONE 2: SPECIALIST EXECUTION LAYER ==================== -->
+  <rect x="36" y="238" width="958" height="156" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="210" y="259" class="font sec-label" fill="#475569">专员执行层（独立 Worktree · 契约驱动 · 零冲突并行）</text>
+
+  <!-- Fan-out Arrows from @TechLead to 3 Specialists -->
+  <path d="M 520 202 L 520 220 L 194 220 L 194 270" fill="none" stroke="#4F46E5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+  <path d="M 520 202 L 520 270" fill="none" stroke="#4F46E5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+  <path d="M 520 202 L 520 220 L 836 220 L 836 270" fill="none" stroke="#4F46E5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+
+  <!-- @JavaDev1 -->
+  <rect x="52" y="274" width="284" height="106" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+  <rect x="64" y="284" width="84" height="20" rx="5" fill="#2563EB"/>
+  <text x="74" y="298" class="font badge-text" fill="#FFFFFF">@JavaDev1</text>
+  <text x="156" y="299" class="font card-sub" fill="#1E3A8A">Java 后端专家</text>
+  <text x="64" y="322" class="font body">• 纯 Java DDD 领域层 + JPA / Flyway</text>
+  <text x="64" y="342" class="font body">• 乐观锁 + 1213 死锁精确捕获</text>
+  <text x="64" y="362" class="font body">• MockMvc 实测 10 端点 · 44/44 PASS</text>
+
+  <!-- @FrontendDev -->
+  <rect x="374" y="274" width="284" height="106" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+  <rect x="386" y="284" width="102" height="20" rx="5" fill="#0D9488"/>
+  <text x="395" y="298" class="font badge-text" fill="#FFFFFF">@FrontendDev</text>
+  <text x="496" y="299" class="font card-sub" fill="#134E4A">现代前端专家</text>
+  <text x="386" y="322" class="font body">• React 18 + TypeScript + Vite MVP</text>
+  <text x="386" y="342" class="font body">• 严格按实测 JSON 契约一次联调通过</text>
+  <text x="386" y="362" class="font body">• 10 文件 493ms 构建 · 409 自动刷新</text>
+
+  <!-- @IDCOps -->
+  <rect x="696" y="274" width="284" height="106" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6"/>
+  <rect x="708" y="284" width="76" height="20" rx="5" fill="#7C3AED"/>
+  <text x="719" y="298" class="font badge-text" fill="#FFFFFF">@IDCOps</text>
+  <text x="792" y="299" class="font card-sub" fill="#4C1D95">容器与运维专家</text>
+  <text x="708" y="322" class="font body">• 非 root 多阶段构建（双架构 arm64）</text>
+  <text x="708" y="342" class="font body">• Nginx 反代 + 端口避让（3307/8088）</text>
+  <text x="708" y="362" class="font body">• sit / uat / prod 多环境物理隔离</text>
+
+  <!-- Contract arrow Java -> Frontend -->
+  <line x1="336" y1="327" x2="370" y2="327" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arr-teal)"/>
+  <rect x="339" y="303" width="32" height="17" rx="4" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1"/>
+  <text x="355" y="315" text-anchor="middle" class="font small" fill="#0F766E">契约</text>
+
+  <!-- ==================== ZONE 3: BLIND QA & 2-ROUND CIRCUIT BREAKER ==================== -->
+  <!-- Arrows from Specialist Layer into @QA -->
+  <path d="M 194 380 L 194 408 L 262 408 L 262 432" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <path d="M 516 380 L 516 408 L 262 408" fill="none" stroke="#D97706" stroke-width="1.8"/>
+  <path d="M 836 380 L 836 408 L 262 408" fill="none" stroke="#D97706" stroke-width="1.8"/>
+  <rect x="331" y="398" width="216" height="20" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="439" y="412" text-anchor="middle" class="font small" fill="#92400E">提交物移交只读盲审（禁自测自批）</text>
+
+  <!-- @QA Card (Bottom Left) -->
+  <rect x="36" y="436" width="454" height="252" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+  <rect x="52" y="450" width="58" height="22" rx="6" fill="#D97706"/>
+  <text x="64" y="465" class="font badge-text" fill="#FFFFFF">@QA</text>
+  <text x="120" y="466" class="font card-title">独立测试与代码安全盲审专家</text>
+
+  <text x="52" y="494" class="font body">• 零写权限盲审：独立拉起隔离 MySQL 8.0.46 容器实测</text>
+  <text x="52" y="516" class="font body">• 并发压测：12 轮复现真实 InnoDB 1213 死锁 → 终验 312 轮零 500</text>
+  <text x="52" y="538" class="font body">• 安全边界探针：X-User-Id 401/403、65 字符、浮点 1.9、e vs é</text>
+  <text x="52" y="560" class="font body">• 平台与 E2E：验证 aarch64 原生构建 + 8088 浏览器全流程</text>
+
+  <!-- Audit Round Timeline inside @QA -->
+  <rect x="52" y="582" width="422" height="90" rx="8" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.2"/>
+  <text x="64" y="601" class="font sec-label" fill="#92400E">本次实战三轮盲审演进轨迹</text>
+  <rect x="64" y="612" width="124" height="46" rx="6" fill="#FEF3C7" stroke="#FBBF24"/>
+  <text x="126" y="631" text-anchor="middle" class="font badge-text" fill="#92400E">Round 1 打回</text>
+  <text x="126" y="648" text-anchor="middle" class="font small" fill="#78350F">2 P1 + 3 P2</text>
+
+  <line x1="188" y1="635" x2="206" y2="635" stroke="#D97706" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+
+  <rect x="210" y="612" width="126" height="46" rx="6" fill="#FFE4E6" stroke="#FB7185"/>
+  <text x="273" y="631" text-anchor="middle" class="font badge-text" fill="#BE123C">Round 2 熔断</text>
+  <text x="273" y="648" text-anchor="middle" class="font small" fill="#9F1239">1213 死锁 + e/é</text>
+
+  <line x1="336" y1="635" x2="354" y2="635" stroke="#059669" stroke-width="1.5" marker-end="url(#arr-emerald)"/>
+
+  <rect x="358" y="612" width="104" height="46" rx="6" fill="#DCFCE7" stroke="#34D399"/>
+  <text x="410" y="631" text-anchor="middle" class="font badge-text" fill="#047857">终验 PASS</text>
+  <text x="410" y="648" text-anchor="middle" class="font small" fill="#065F46">312 轮零 500</text>
+
+  <!-- Circuit Breaker Card (Bottom Right Top) -->
+  <rect x="548" y="436" width="446" height="122" rx="12" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2"/>
+  <rect x="564" y="449" width="126" height="22" rx="6" fill="#E11D48"/>
+  <text x="575" y="464" class="font badge-text" fill="#FFFFFF">2 轮 QA 熔断机制</text>
+  <text x="700" y="465" class="font card-title">防 AI 死循环互打</text>
+  <text x="564" y="492" class="font body">• 触发条件：同一 P1 缺陷连续被 @QA 打回 2 轮</text>
+  <text x="564" y="513" class="font body">• 熔断动作：立刻暂停自动返工，弹出 Needs You 卡片</text>
+  <text x="564" y="534" class="font body">• 实战裁决：Owner 选定零 DDL ASCII 方案并纠偏派发路由</text>
+
+  <!-- Gate Passed Card (Bottom Right Bottom) -->
+  <rect x="548" y="576" width="446" height="112" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <rect x="564" y="589" width="108" height="22" rx="6" fill="#059669"/>
+  <text x="576" y="604" class="font badge-text" fill="#FFFFFF">终验收口交付</text>
+  <text x="682" y="605" class="font card-title">全栈达标与治理沉淀</text>
+  <text x="564" y="632" class="font body">• 44/44 后端测试 + 前端 493ms 构建 + 3 容器 Up (healthy)</text>
+  <text x="564" y="653" class="font body">• 本地入口 http://127.0.0.1:8088 实测全绿、零重启</text>
+  <text x="564" y="674" class="font body">• 工程教训回写 CONTRIBUTING.md 与团队长期记忆</text>
+
+  <!-- Arrows from @QA to Breaker & Pass -->
+  <line x1="490" y1="496" x2="544" y2="496" stroke="#E11D48" stroke-width="2" marker-end="url(#arr-rose)"/>
+  <rect x="495" y="472" width="48" height="18" rx="4" fill="#FFFFFF" stroke="#FECDD3"/>
+  <text x="519" y="485" text-anchor="middle" class="font small" fill="#BE123C">2 轮打回</text>
+
+  <line x1="490" y1="632" x2="544" y2="632" stroke="#059669" stroke-width="2" marker-end="url(#arr-emerald)"/>
+  <rect x="495" y="608" width="48" height="18" rx="4" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="519" y="621" text-anchor="middle" class="font small" fill="#047857">PASS</text>
+
+  <!-- Escalation Loop: Circuit Breaker -> Right Outer Lane -> Owner -->
+  <path d="M 994 496 L 1018 496 L 1018 149 L 998 149" fill="none" stroke="#E11D48" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#arr-rose)"/>
+  <g transform="translate(1018, 324) rotate(-90)">
+    <rect x="-66" y="-11" width="132" height="22" rx="11" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+    <text x="0" y="4" text-anchor="middle" class="font small" fill="#BE123C">Needs You 人工裁决</text>
+  </g>
+</svg>
