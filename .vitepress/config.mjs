@@ -24,14 +24,14 @@ export default defineConfig({
       { text: '项目实战', items: [
         { text: '数字孪生与供应链（含视频）', link: '/articles/05-digital-twin-supply-chain' },
         { text: 'SQL Genius AI 问数平台', link: '/articles/06-sql-genius-chatbi' },
+        { text: 'Orca 本地多 Agent 协同编程探索', link: '/articles/08-orca-multi-agent-dev' },
         {
           text: 'PR Guard Agent（多 Agent 审查）',
           collapsed: false,
           items: [
             { text: '第一阶段：多 Agent + Orca 构建 MVP', link: '/articles/07-pr-guard-agent-phase1' }
           ]
-        },
-        { text: 'Orca 本地多 Agent 协同编程探索', link: '/articles/08-orca-multi-agent-dev' }
+        }
       ] }
     ],
     search: { provider: 'local', options: { locales: { root: { translations: {
